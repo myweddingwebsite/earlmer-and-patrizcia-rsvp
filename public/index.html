@@ -678,6 +678,20 @@
     .seat-panel { background: rgba(142,74,120,0.22) !important; border-color: rgba(244,201,211,0.3) !important; }
     .card .message-input { background: rgba(142,74,120,0.20) !important; border-color: rgba(244,201,211,0.55) !important; }
     .card .names-rule-line-l, .card .names-rule-line-r { background: linear-gradient(90deg, rgba(244,201,211,0.2), rgba(217,181,109,0.7), rgba(244,201,211,0.2)) !important; }
+
+    /* ===== gold shimmer sweeping left to right across the couple names ===== */
+    .card .names-line .couple-name {
+      color: #D9B56D !important; text-shadow: none !important;
+      background: linear-gradient(100deg, #C9A45C 0%, #D9B56D 38%, #FFF3D1 50%, #D9B56D 62%, #C9A45C 100%);
+      background-size: 250% 100%; background-position: 100% 0;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      padding: 0.12em 0.25em 0.26em !important; margin: -0.12em 0 -0.26em !important;
+      filter: drop-shadow(0 1px 1.5px rgba(30,4,14,0.45));
+      animation: goldSweep 4.2s ease-in-out infinite !important;
+    }
+    .card .names-line .couple-name + .couple-amp + .couple-name { animation-delay: 0.35s !important; }
+    @keyframes goldSweep { 0% { background-position: 100% 0; } 65%, 100% { background-position: 0% 0; } }
+    @media (prefers-reduced-motion: reduce) { .card .names-line .couple-name { animation: none !important; background-position: 50% 0; } }
 </style>
 </head>
 <body>
